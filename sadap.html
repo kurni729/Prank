@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Security</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            overflow: hidden;
+            animation: glitch 0.1s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(1px, 1px) skew(0deg); }
+            25% { transform: translate(-1px, -2px) skew(-1deg); }
+            50% { transform: translate(-2px, 0px) skew(1deg); }
+            75% { transform: translate(2px, 1px) skew(0deg); }
+            100% { transform: translate(1px, -1px) skew(-1deg); }
+        }
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            margin: 0;
+        }
+        p {
+            font-size: 1.5em;
+            margin: 10px 0 0 0;
+        }
+        .skull {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .blink {
+            animation: blink 0.5s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        #ip {
+            margin-top: 40px;
+            font-size: 1em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="skull">☠️</div>
+    <h1>WARNING!</h1>
+    <p>WHATSAPP ANDA TELAH Saya SADAP!</p>
+    <p class="blink">☠️ SEMUA CHAT TERBACA ☠️</p>
+    <p>SEMUA DATA TERLIHAT</p>
+    <br>
+    <p style="color:red;">TERIMAKASIH TELAH MENEKAN LINK HAHAHA</p>
+    <div id="ip"></div>
+
+    <script>
+        // Ambil IP biar lebih serem
+        fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('ip').innerText = `IP ANDA: ${data.ip} TELAH TERCATAT`;
+            })
+            .catch(() => {
+                document.getElementById('ip').innerText = `IP ANDA TELAH TERCATAT`;
+            });
+
+        // Biar gabisa back
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+    </script>
+</body>
+</html>
